@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Level data extracted from your own copy of the games: not ours to publish
+analysis/data/levels_*.json
+analysis/data/solve_*.json
+analysis/levels*.json
+analysis/traits_*.json
+
+# Generated output and scratch files
+levels/
+gen_*.json
+*.bmp
