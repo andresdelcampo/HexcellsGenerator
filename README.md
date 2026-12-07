@@ -185,3 +185,7 @@ Repeat with `HXGAME=Hexcells` (`levels_h1.json`, `HXN=30`) and `HXGAME=Hexcells 
 Hexcells, Hexcells Plus and Hexcells Infinite are by Matthew Brown. This is an unofficial
 fan project, not affiliated with or endorsed by him. The `.hexcells` format comes from
 [SixCells](https://github.com/oprypin/sixcells) by Oleh Prypin.
+
+## License
+
+[MIT](LICENSE). Generated levels are yours to share and modify.
