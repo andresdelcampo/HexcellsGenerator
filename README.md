@@ -189,3 +189,7 @@ fan project, not affiliated with or endorsed by him. The `.hexcells` format come
 ## License
 
 [MIT](LICENSE). Generated levels are yours to share and modify.
+
+---
+
+For more of my projects, visit [Software Workshop](https://andresdelcampo.github.io/software-showcase/).
