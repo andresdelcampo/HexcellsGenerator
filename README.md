@@ -35,8 +35,8 @@ You need Python 3.10 or newer, with Tkinter (included in the standard Windows an
 installers). There are no other packages to install.
 
 ```
-git clone <this repository>
-cd hexcells-generator
+git clone https://github.com/andresdelcampo/HexcellsGenerator.git
+cd HexcellsGenerator
 python gui.py
 ```
 
