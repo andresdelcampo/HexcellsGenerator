@@ -1,7 +1,7 @@
 """Hexcells Generator - desktop GUI.
 
 Run:  python gui.py
-Pick a preset (Easy / Medium / Hard / Expert) or edit any field, press Generate. Several
+Pick a preset (Easy / Medium / Hard / Expert / Master) or edit any field, press Generate. Several
 attempts run in parallel; pick one from the results list, check the preview, then copy it
 to the clipboard (use "Load Custom Puzzle" in Hexcells Infinite) or save a .hexcells file.
 """
@@ -23,7 +23,7 @@ ADVANCED = [
     ('Shape', None),
     ('sym', 'Symmetry (Blob)', 'choice', ['any'] + shapegen.SYMMETRIES),
     ('holes', 'Holes', 'range', 0.0, 0.3, 0.02),
-    ('n', 'Cells', 'range', 12, 200, 1),
+    ('n', 'Cells', 'range', 12, 300, 1),
     ('density', 'Blue fraction', 'range', 0.2, 0.7, 0.02),
     ('Start', None),
     ('rev_max', 'Max cells uncovered at start', 'range', 1, 30, 1),
@@ -31,16 +31,18 @@ ADVANCED = [
     ('Steps', None),
     ('n2', '2-clue steps', 'range', 0, 30, 1),
     ('n3', '3-clue steps (forced)', 'range', 0, 10, 1),
-    ('min_short', 'Optional 3-clue shortcuts (min)', 'range', 0, 20, 1),
+    ('min_short', 'Optional 3-clue shortcuts (min)', 'range', 0, 60, 1),
     ('cps', 'Pacing: cells per step', 'range', 2.0, 8.0, 0.1),
     ('max_cascade', 'Max cells uncovered in one step', 'range', 2, 30, 1),
     ('chain', 'Longest chain (moves in a row)', 'range', 0, 20, 1),
+    ('linked_max', 'Chain moves using a nearby clue (max share)', 'range', 0.0, 0.5, 0.01),
     ('Clues', None),
     ('cols', 'Column hints', 'range', 0, 40, 1),
-    ('q', '"?" black cells (no number)', 'range', 0, 60, 1),
+    ('q', '"?" black cells (no number)', 'range', 0, 100, 1),
     ('flowers', 'Blue flower clues', 'range', 0, 60, 1),
     ('zeros', 'Lines of 0s (easy breaks)', 'range', 0, 5, 1),
     ('braces', 'Allow {n} / -n- markers', 'bool'),
+    ('markers', 'Extra {n} / -n- markers (share of numbers)', 'range', 0.0, 0.3, 0.01),
     ('Search', None),
     ('iters', 'Effort per attempt', 'int', 100, 20000, 100),
 ]
@@ -50,6 +52,8 @@ DIFF_HELP = {
     'Medium': 'A few steps combine two clues; some line hints and "?" cells.',
     'Hard': 'Bigger levels, more two-clue steps, more hints; blue flower clues may appear.',
     'Expert': 'Large levels, many hints and "?" cells, occasionally one tough 3-clue step.',
+    'Master': 'Huge levels like the hardest official ones: long solves, many "?" cells, column hints '
+              'and {n} / -n- markers. Takes a few minutes.',
     'Custom': 'Your own settings (see Advanced settings).',
 }
 

@@ -13,14 +13,15 @@ Puzzle** in Hexcells Infinite to play it, or open it in SixCells to edit it.
 
 ## Features
 
-- **Four difficulties** (Easy, Medium, Hard, Expert), each a set of ranges taken from the
+- **Five difficulties** (Easy, Medium, Hard, Expert, Master), each a set of ranges taken from the
   official levels of [Hexcells](https://store.steampowered.com/app/265890/Hexcells/),
   [Hexcells Plus](https://store.steampowered.com/app/271900/Hexcells_Plus/) and
   [Hexcells Infinite](https://store.steampowered.com/app/304410/Hexcells_Infinite/), so
-  every level is a little different.
+  every level is a little different. **Master** is modelled on the six biggest, hardest
+  Infinite levels (3-6, 4-5, 5-3, 5-6, 6-4, 6-5): 160-240 cells and a long solve.
 - **Never a guess.** Every level is checked by a solver that plays like a person, one
   deduction at a time. No step needs more than two clues combined, except one at most in
-  Expert, and the first few moves are always single-clue moves.
+  Expert and Master, and the first few moves are always single-clue moves.
 - **Official-style patterns:** lines of 0s as easy breaks, chains of moves that follow from
   the number just uncovered (sometimes long domino runs), `?` cells, column hints,
   `{n}` / `-n-` markers only where they are needed, and blue "flower" clues.
@@ -51,7 +52,8 @@ as *Start in* and `icon.ico` as its icon.
 
 The main window has only the basics:
 
-1. **Difficulty**: Easy, Medium, Hard or Expert. A short description appears below.
+1. **Difficulty**: Easy, Medium, Hard, Expert or Master. A short description appears below.
+   Master levels take a few minutes to generate.
 2. **Outline**: the shape of the level. *Surprise me* picks a different one for every attempt.
 3. **Generate** runs several attempts in parallel. When all are done (or you press Stop)
    they are listed best first and the best one is shown. Click any other to preview it.
@@ -92,10 +94,12 @@ Hover a label for a short explanation.
 | Pacing | Average cells uncovered per step (lower = more, smaller steps) |
 | Max cells in one step | Caps big chain reactions |
 | Longest chain | Moves in a row where each uses the number the previous move just uncovered. Official levels: mostly 2-5, some runs of 8-12. Long runs need a lucky layout, so the search gets as close as it can |
+| Chain moves using a nearby clue | Most chain moves (share of all moves) that combine the new number with a nearby clue before the score is penalised. Official levels: about 0.12; the hardest ones about 0.25 |
 | Column hints, "?" cells | How many line hints and unnumbered black cells |
 | Blue flower clues | Blue cells showing how many blue cells lie within two steps |
 | Lines of 0s | Short lines (2-5 cells) of black 0 cells, hidden at the start: an easy break mid-solve, as in about half the official levels |
 | Allow {n} / -n- | Markers are kept only where the level cannot be solved without them |
+| Extra {n} / -n- markers | Share of numbers that show a marker anyway (only numbers of 2 or more can), as in the hardest official levels (about 0.08-0.16). 0 = only essential ones |
 | Effort, Attempts, Seed, Author | Search iterations per attempt, attempts per run, first seed, author line in the level |
 
 Counts are targets: the search gets as close as it can, and the info line reports misses.

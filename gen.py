@@ -25,16 +25,24 @@ STEPS = {'|': (0, 1), '\\': (1, 1), '/': (-1, 1)}
 PRESETS = {
     'Easy': dict(n=(22, 40), density=(0.30, 0.45), rev_max=(4, 7), easy_open=4,
                  n2=(0, 1), n3=0, min_short=0, cps=(3.6, 5.0), cols=(0, 3), q=0, flowers=0, zeros=(0, 1), chain=(2, 7),
-                 braces=True, max_cascade=(7, 9), iters=1200),
+                 braces=True, max_cascade=(7, 9), markers=0, linked_max=0.12, iters=1200),
     'Medium': dict(n=(34, 58), density=(0.32, 0.50), rev_max=(3, 6), easy_open=3,
                    n2=(1, 4), n3=0, min_short=(0, 2), cps=(3.2, 4.4), cols=(2, 7), q=(0, 3), flowers=0, zeros=(0, 1), chain=(2, 9),
-                   braces=True, max_cascade=(7, 9), iters=1500),
+                   braces=True, max_cascade=(7, 9), markers=0, linked_max=0.12, iters=1500),
     'Hard': dict(n=(44, 75), density=(0.34, 0.52), rev_max=(3, 6), easy_open=3,
                  n2=(3, 6), n3=0, min_short=(1, 4), cps=(2.9, 3.8), cols=(4, 11), q=(2, 7), flowers=(0, 6), zeros=(0, 1), chain=(2, 10),
-                 braces=True, max_cascade=(6, 8), iters=1800),
+                 braces=True, max_cascade=(6, 8), markers=0, linked_max=0.12, iters=1800),
     'Expert': dict(n=(55, 95), density=(0.36, 0.55), rev_max=(2, 5), easy_open=2,
                    n2=(4, 8), n3=(0, 1), min_short=(2, 5), cps=(2.6, 3.5), cols=(6, 15), q=(4, 12), flowers=(2, 12), zeros=(0, 1), chain=(2, 10),
-                   braces=True, max_cascade=(6, 8), iters=2000),
+                   braces=True, max_cascade=(6, 8), markers=0, linked_max=0.12, iters=2000),
+    # Modelled on the biggest, hardest official levels (Infinite 3-6, 4-5, 5-3, 5-6, 6-4, 6-5):
+    # Expert's pacing over 2-2.5x the cells, with many "?" cells, column hints and optional
+    # shortcuts, {n}/-n- markers used freely (not only where essential) and more chain moves
+    # that lean on a nearby clue. The opening stays easy and at most one 3-clue step is forced.
+    'Master': dict(n=(160, 240), density=(0.31, 0.42), rev_max=(4, 10), easy_open=3,
+                   n2=(6, 10), n3=(0, 1), min_short=(20, 45), cps=(2.7, 3.8), cols=(10, 25), q=(20, 45),
+                   flowers=(0, 30), zeros=(0, 2), chain=(4, 8), braces=True, max_cascade=(12, 20),
+                   markers=(0.08, 0.16), linked_max=0.25, iters=900),
 }
 
 # Shape settings are independent of difficulty: presets leave them alone.
@@ -63,10 +71,15 @@ FIELD_HELP = {
                'Dots, Stripes and Islands outlines always get some',
     'braces': 'Allow {n} / -n- markers (kept only where essential)',
     'max_cascade': 'Largest batch of cells one step may uncover',
+    'markers': 'Share of numbers shown as {n} / -n- even where not essential (only numbers of 2 or more can be) '
+               '(0 = only where essential; the hardest official levels: about 0.08-0.16)',
+    'linked_max': 'Most chain moves (as a share of all moves) that combine the new number with a '
+                  'nearby clue before the score is penalised (official levels: 0.12, the hardest 0.25)',
     'iters': 'Search effort per attempt',
 }
 
-FLOAT_FIELDS = {'density', 'cps', 'holes'}
+FREE_SIZE_MAX = 120  # Dots and Stripes outlines top out around 100-130 cells
+FLOAT_FIELDS = {'density', 'cps', 'holes', 'markers', 'linked_max'}
 SKEW_LOW = set()  # the search pulls long chain targets toward 3-5 anyway, so draw them evenly
 CHAIN_W = 0.8
 LINKED_OK = 0.12  # official levels: 5-11% of moves extend a chain with help from a nearby clue
@@ -282,7 +295,7 @@ def evaluate(cand, prof, probe=False):
         fl = flow_stats(play(cand.level())[0])
         r['flow'] = fl
         s += CHAIN_W * abs(fl['chain'] - prof['chain'])
-        s += 8 * max(0, fl['linked'] - LINKED_OK)
+        s += 8 * max(0, fl['linked'] - prof.get('linked_max', LINKED_OK))
     return s, r
 
 
@@ -302,6 +315,9 @@ def generate(seed, prof, progress=None):
         shape = shapegen.make(rng, prof['shape'], prof['n'], prof['sym'], prof['holes'], prof['text'], meta)
         if shape and prof['shape'] == 'Surprise me' and not prof.get('flowers')                 and meta.get('family') in shapegen.SPARSE:
             continue  # flower-clue outlines only where the difficulty allows flowers
+        if shape and prof['shape'] == 'Surprise me' and prof['n'] >= FREE_SIZE_MAX \
+                and meta.get('family') in shapegen.FREE_SIZE and len(shape) < 0.6 * prof['n']:
+            continue  # Dots / Stripes / Text cannot grow to Master sizes; pick another outline
         if shape and (meta.get('family') in shapegen.FREE_SIZE
                       or len(shape) >= 0.6 * prof['n']) and len(shape) >= 8:
             break
@@ -395,11 +411,27 @@ def generate(seed, prof, progress=None):
             c.cols[k] = (i, False)
             if not run_solver(c.level(), prof, probe=False)['solved']:
                 c.cols[k] = (i, True)
+    add_markers(rng, c, prof.get('markers', 0) if prof['braces'] else 0)
     # final ranking includes the (slow) optional-shortcut count
     score, r = evaluate(c, prof, probe=prof['min_short'] > 0)
     if score is None:
         return None
     return dict(score=score, cand=c, solve=r, shape=meta.get('family', prof['shape']), prof=prof)
+
+
+def add_markers(rng, c, share):
+    """Show extra {n} / -n- markers until `share` of the black cells' numbers carry one, as
+    the hardest official levels do (only numbers of 2 or more can). Markers only add information, so
+    the level stays solvable; the final evaluation reflects any easier steps."""
+    if share <= 0:
+        return
+    lev = c.level()['cells']
+    shown = [p for p in c.blacks if c.show[p]]
+    eligible = [p for p in shown if lev[p]['clue'][1] >= 2]
+    want = round(share * len(shown)) - sum(1 for p in eligible if c.typed[p])
+    pool = [p for p in eligible if not c.typed[p]]
+    for p in rng.sample(pool, max(0, min(want, len(pool)))):
+        c.typed[p] = True
 
 
 def job(args):
