@@ -18,7 +18,7 @@ Puzzle** in Hexcells Infinite to play it, or open it in SixCells to edit it.
   [Hexcells Plus](https://store.steampowered.com/app/271900/Hexcells_Plus/) and
   [Hexcells Infinite](https://store.steampowered.com/app/304410/Hexcells_Infinite/), so
   every level is a little different. **Master** is modelled on the six biggest, hardest
-  Infinite levels (3-6, 4-5, 5-3, 5-6, 6-4, 6-5): 160-240 cells and a long solve.
+  Infinite levels (3-6, 4-5, 5-3, 5-6, 6-4, 6-5): 160-220 cells and a long solve.
 - **Never a guess.** Every level is checked by a solver that plays like a person, one
   deduction at a time. No step needs more than two clues combined, except one at most in
   Expert and Master, and the first few moves are always single-clue moves.

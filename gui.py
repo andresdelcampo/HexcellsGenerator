@@ -23,7 +23,7 @@ ADVANCED = [
     ('Shape', None),
     ('sym', 'Symmetry (Blob)', 'choice', ['any'] + shapegen.SYMMETRIES),
     ('holes', 'Holes', 'range', 0.0, 0.3, 0.02),
-    ('n', 'Cells', 'range', 12, 300, 1),
+    ('n', 'Cells', 'range', 12, 220, 1),
     ('density', 'Blue fraction', 'range', 0.2, 0.7, 0.02),
     ('Start', None),
     ('rev_max', 'Max cells uncovered at start', 'range', 1, 30, 1),
