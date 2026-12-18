@@ -23,7 +23,7 @@ ADVANCED = [
     ('Shape', None),
     ('sym', 'Symmetry (Blob)', 'choice', ['any'] + shapegen.SYMMETRIES),
     ('holes', 'Holes', 'range', 0.0, 0.3, 0.02),
-    ('n', 'Cells', 'range', 12, 220, 1),
+    ('n', 'Cells', 'range', 12, 240, 1),
     ('density', 'Blue fraction', 'range', 0.2, 0.7, 0.02),
     ('Start', None),
     ('rev_max', 'Max cells uncovered at start', 'range', 1, 30, 1),
@@ -53,7 +53,7 @@ DIFF_HELP = {
     'Hard': 'Bigger levels, more two-clue steps, more hints; blue flower clues may appear.',
     'Expert': 'Large levels, many hints and "?" cells, occasionally one tough 3-clue step.',
     'Master': 'Huge levels like the hardest official ones: long solves, many "?" cells, column hints '
-              'and {n} / -n- markers. Takes a few minutes.',
+              'and {n} / -n- markers, and a few tough 3-clue steps. Takes a few minutes.',
     'Custom': 'Your own settings (see Advanced settings).',
 }
 
@@ -268,8 +268,8 @@ class App:
             base = int(self.seed.get()) if self.seed.get().strip() else random.randrange(10 ** 6)
         except ValueError as e:
             messagebox.showerror('Invalid value', str(e)); return
-        if max(prof['n'] if isinstance(prof['n'], tuple) else (prof['n'],)) > 220:
-            messagebox.showerror('Too large', 'Levels above ~220 cells do not fit the Hexcells board.'); return
+        if max(prof['n'] if isinstance(prof['n'], tuple) else (prof['n'],)) > 240:
+            messagebox.showerror('Too large', 'Levels above ~240 cells do not fit the Hexcells board.'); return
         self.results = []; self.listbox.delete(0, 'end'); self.current = None; self.user_selected = False
         self.info.set(''); self.busy = True; self.redraw()
         self.executor = ProcessPoolExecutor(max_workers=min(n, os.cpu_count() or 4))

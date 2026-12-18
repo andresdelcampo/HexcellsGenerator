@@ -36,12 +36,13 @@ PRESETS = {
                    n2=(4, 8), n3=(0, 1), min_short=(2, 5), cps=(2.6, 3.5), cols=(6, 15), q=(4, 12), flowers=(2, 12), zeros=(0, 1), chain=(2, 10),
                    braces=True, max_cascade=(6, 8), markers=0, linked_max=0.12, iters=2000),
     # Modelled on the biggest, hardest official levels (Infinite 3-6, 4-5, 5-3, 5-6, 6-4, 6-5):
-    # Expert's pacing over about twice the cells (capped at 220, the most the outlines fit on
-    # the board), with many "?" cells, column hints and optional shortcuts, {n}/-n- markers
+    # Expert's pacing over about twice the cells (up to 240; only Blob and Diamond outlines get
+    # past about 220 on the board, others settle for less), with many "?" cells, column hints and optional shortcuts, {n}/-n- markers
     # used freely (not only where essential) and more chain moves
-    # that lean on a nearby clue. The opening stays easy and at most one 3-clue step is forced.
-    'Master': dict(n=(160, 220), density=(0.31, 0.42), rev_max=(4, 10), easy_open=3,
-                   n2=(6, 10), n3=(0, 1), min_short=(20, 45), cps=(2.7, 3.8), cols=(10, 25), q=(20, 45),
+    # that lean on a nearby clue. The opening stays easy; 1-3 forced
+    # 3-clue steps later on (the six levels: 0-5, about one per 25 steps).
+    'Master': dict(n=(160, 240), density=(0.31, 0.42), rev_max=(4, 10), easy_open=3,
+                   n2=(6, 10), n3=(1, 3), min_short=(20, 45), cps=(2.7, 3.8), cols=(10, 25), q=(20, 45),
                    flowers=(0, 30), zeros=(0, 2), chain=(4, 8), braces=True, max_cascade=(12, 20),
                    markers=(0.08, 0.16), linked_max=0.25, iters=900),
 }
@@ -312,7 +313,9 @@ def generate(seed, prof, progress=None):
     rng = random.Random(seed)
     prof = sample_profile(full_profile(prof), seed)
     meta = {}
-    for _ in range(200):
+    for tries in range(200):
+        if tries >= 50 and tries % 10 == 0:  # outline cannot reach this size: settle for smaller
+            prof['n'] = max(8, round(prof['n'] * 0.93))
         shape = shapegen.make(rng, prof['shape'], prof['n'], prof['sym'], prof['holes'], prof['text'], meta)
         if shape and prof['shape'] == 'Surprise me' and not prof.get('flowers')                 and meta.get('family') in shapegen.SPARSE:
             continue  # flower-clue outlines only where the difficulty allows flowers
