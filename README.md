@@ -52,18 +52,21 @@ as *Start in* and `icon.ico` as its icon.
 
 The main window has only the basics:
 
-1. **Difficulty**: Easy, Medium, Hard, Expert or Master. A short description appears below.
-   Master levels take a few minutes to generate.
-2. **Outline**: the shape of the level. *Surprise me* picks a different one for every attempt.
-3. **Generate** runs several attempts in parallel. When all are done (or you press Stop)
-   they are listed best first and the best one is shown. Click any other to preview it.
-   *Show solution* reveals every cell; green outlines mark the cells uncovered at the start.
+1. **Difficulty**: click one of the five hexagons (Easy, Medium, Hard, Expert or Master).
+   A short description appears below. Master levels take a few minutes to generate.
+2. **Outline**: click a thumbnail to pick the shape of the level. *Surprise* picks a
+   different one for every attempt; *Text* asks for a word.
+3. **Generate** runs several attempts in parallel; a row of hexagons shows each one
+   (orange: working, blue: made a level, grey: no level). When all are done (or you press
+   Stop) they appear as cards, best first, and the best one is shown. Click any other card
+   to preview it. *Show solution* reveals every cell; green outlines mark the cells
+   uncovered at the start.
 4. **Copy to clipboard**, then **Load Custom Puzzle** in Hexcells Infinite. Or
    **Save .hexcells** to keep it.
-5. **Check level from clipboard** analyses any level text on the clipboard.
+5. **Check level on clipboard** analyses any level text on the clipboard.
 
-Below the buttons, the info line describes the selected level: its solve order (for
-example `1111211121`, where each digit is how many clues a step needs), its longest chain,
+Above the board, the level panel describes the selected level: its size, its solve order
+(a bar with one segment per step: blue needs one clue, orange two, red three), its longest chain,
 what that attempt aimed for, and anything it missed. "Best" means closest to the targets,
 not most fun, so feel free to pick another one from the list.
 
@@ -77,9 +80,10 @@ The same seed and settings always give the same level.
 
 ### Advanced settings
 
-**Advanced settings...** opens a separate window with every value as a *from-to* range
+**Advanced settings** opens a separate window with every value as a *from-to* range
 (set both ends equal to fix a value). Changing anything marks the difficulty as *Custom*.
-Hover a label for a short explanation.
+Settings are grouped in tabs (Shape, Start, Steps, Clues, Search, Run), each with a short
+explanation under it.
 
 | Setting | Meaning |
 |---|---|
@@ -102,7 +106,7 @@ Hover a label for a short explanation.
 | Extra {n} / -n- markers | Share of numbers that show a marker anyway (only numbers of 2 or more can), as in the hardest official levels (about 0.08-0.16). 0 = only essential ones |
 | Effort, Attempts, Seed, Author | Search iterations per attempt, attempts per run, first seed, author line in the level |
 
-Counts are targets: the search gets as close as it can, and the info line reports misses.
+Counts are targets: the search gets as close as it can, and the level panel flags misses.
 
 ### Outlines
 
